@@ -164,3 +164,4 @@ _(written at the end)_
 - 08:49 beanbag sunset final: PASS. Warm low light, cabinet reads in the background. Bean bags still smooth (known limit).
 - 09:06 forest sunrise shutter 45% final: PASS. Bottom bar sits on the curtain edge, low sun still slides under it onto the floor.
 - 09:17 wide sunrise shutter 45% final: PASS. Curtain and bar read correctly, room dimmer with less sun (as it should be).
+- 09:35 forest sunrise shutter 12% final: PASS. Strongest of the shutter set: sun stripes slide in under the nearly shut curtain.
