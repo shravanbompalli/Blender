@@ -159,3 +159,4 @@ _(written at the end)_
 - forest (sunrise, 07:35): good, but the wall lamp's base sat on the poster frame's top edge. Lowered the poster 10 cm; this view is added to render_redo3.sh. The other views get the fix on their own.
 - desk + bean bag (sunrise, 07:56): passed. The cabinet's edge now frames the desk view's left side; in the bean bag view it sits clearly behind the lounge.
 - 08:18 wide sunset final (with cabinet and robot): PASS. No stray shutter bar, the warm sunset reads well. The robot is still cut at the left frame edge (known).
+- 08:24 forest sunset final (with cabinet, lowered poster): PASS. Palm shadows stripe the floor, lamp now clears the poster frame, cabinet visible at right edge.
