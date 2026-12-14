@@ -165,3 +165,10 @@ _(written at the end)_
 - 09:06 forest sunrise shutter 45% final: PASS. Bottom bar sits on the curtain edge, low sun still slides under it onto the floor.
 - 09:17 wide sunrise shutter 45% final: PASS. Curtain and bar read correctly, room dimmer with less sun (as it should be).
 - 09:35 forest sunrise shutter 12% final: PASS. Strongest of the shutter set: sun stripes slide in under the nearly shut curtain.
+- 10:09 forest sunrise final (poster lowered): PASS. Lamp now clears the poster frame.
+
+## Round 15: lens close-up, again
+- 10:10 lenses final (eye-level, 50 mm): FAIL. Camera level with a shelf, so the shelf cut the frame in half; bottom row cut; left half seen through the shut door's glass, which mirrored the room.
+- Tried: three-quarter into the open half (mostly empty side panel); both doors open straight-on (flat, items tiny); 85 mm along the top row (my procedural vintage lenses read as stacked cans up close, same as the macro); left door at -100 (camera ended up behind it).
+- Chosen: left door folded back to -165 (170-degree display hinges), 40 mm three-quarter view of the two middle shelves where the user's own models are, f/2.8, pin spots x3. Door and spot settings apply to this shot only (render_lenses.sh). Continuity note: in the other stills the left door is shut.
+- Found a real bug: lens B (the user's lence.blend) was measured before its own object transforms applied, so it was 5.5 cm long instead of 9.4 and placed by the wrong end: it floated 4 cm above the shelf. Re-measured properly; it now stands on a black rear cap at true size. The earlier stills show it slightly small and hovering; at their distance it is a few pixels.

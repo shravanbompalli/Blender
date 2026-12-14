@@ -1087,14 +1087,16 @@ def make_cam(name, loc, target, lens):
     cd.shift_y = (target[2] - loc[2]) / max(look.length, .1) * (lens / 36)   # keep verticals straight, aim with lens shift
     cd.dof.use_dof = True; cd.dof.focus_distance = look.length * 0.75; cd.dof.aperture_fstop = 2.8
     return c
+_lc = [float(v) for v in os.environ.get('LENS_CAM', '1.2,1.75,1.45,.19,2.55,1.28,40').split(',')]
+_LC = ((X0 + _lc[0], _lc[1], _lc[2]), (X0 + _lc[3], _lc[4], _lc[5]), _lc[6])   # lens close-up: loc, target (x relative to the wall), focal mm
 CAMS = {'wide':    make_cam('cam_wide',    (3.6, -3.7, 1.4), (-2.8, 2.2, 1.2), 24),
         'car':     make_cam('cam_car',     (-0.8, -0.3, 1.0), (-4.2, -2.9, 0.7), 28),
         'desk':    make_cam('cam_desk',    (-1.95, 1.75, 1.42), (-3.95, 4.4, 1.5), 26),
         'beanbag': make_cam('cam_beanbag', (3.1, -3.45, 1.1), (0.5, -0.5, 0.45), 28),
         'forest':  make_cam('cam_forest',  (0.6, 1.9, 1.5), (-8.0, -2.2, 1.25), 28),
         'cabinet': make_cam('cam_cabinet', (X0 + 2.75, 1.45, 1.25), (X0 + .2, 2.7, 1.15), 32),
-        'lenses':  make_cam('cam_lenses',  (X0 + 1.6, 2.45, 1.34), (X0 + .19, 2.62, 1.33), 50)}   # the two middle shelves, nothing cut
-CAMS['lenses'].data.dof.focus_distance = (Vector((X0 + .19, 2.62, 1.33)) - Vector((X0 + 1.6, 2.45, 1.34))).length; CAMS['lenses'].data.dof.aperture_fstop = 4.0
+        'lenses':  make_cam('cam_lenses',  _LC[0], _LC[1], _LC[2])}   # three-quarter view into the open half of the cabinet
+CAMS['lenses'].data.dof.focus_distance = (Vector(_LC[1]) - Vector(_LC[0])).length; CAMS['lenses'].data.dof.aperture_fstop = float(os.environ.get('LENS_F', '2.8'))
 sc.camera = CAMS['wide']
 
 # ---------------------------------------------------------------- render settings

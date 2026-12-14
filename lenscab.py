@@ -159,6 +159,11 @@ LA_rear = Vector((LA_mx.x, (LA_mn.y + LA_mx.y) / 2, (LA_mn.z + LA_mx.z) / 2)); L
 # lens B (.blend): relink its baked textures, drop the photo of a lens front, add real glass instead
 LB, LB_objs, LB_mn, LB_mx = lib('lensB', os.path.join(CAB_IN, 'lenszip', 'source', 'lence.blend'))
 LBT = os.path.join(CAB_IN, 'lenszip', 'textures')
+# lib() measured lens B before its object transforms were applied (one part is rotated and scaled): measure again properly
+_lc_ = bpy.context.view_layer.layer_collection.children[LB.name]; _lc_.exclude = False; bpy.context.view_layer.update()
+_pts = [o.matrix_world @ Vector(c) for o in LB_objs if o.type == 'MESH' and not o.name.startswith('rt') for c in o.bound_box]
+LB_mn = Vector([min(p[i] for p in _pts) for i in range(3)]); LB_mx = Vector([max(p[i] for p in _pts) for i in range(3)])
+_lc_.exclude = True; bpy.context.view_layer.update()
 for o in list(LB_objs):
     if o.name.startswith('rt'):
         LB.objects.unlink(o); continue
@@ -252,7 +257,7 @@ def door(xa, xb, hinge_x, ang):
     objs.append(box('door_pull', (xp - .006, -.03, 1.1), (xp + .006, -.018, 1.5), M_BRASS, bevel=.003))
     for zz in (1.13, 1.47): objs.append(box('door_pull_post', (xp - .004, -.02, zz), (xp + .004, -.012, zz + .008), M_BRASS))
     adopt(d, objs)
-door(-CW / 2 + .004, -.002, -CW / 2 + .004, 0)
+door(-CW / 2 + .004, -.002, -CW / 2 + .004, float(os.environ.get('LEFT_DOOR', '0')))   # LEFT_DOOR=-100 opens it (used for the lens close-up)
 door(.002, CW / 2 - .004, CW / 2 - .004, 72)    # swung wide open, as if someone is browsing the collection
 P.append(box('door_stop', (-.004, -CD - .004, SHELF[0] - .02), (.004, -CD + .006, CH - .03), M_STEEL))
 # brass label plates and a small dial hygrometer (collectors keep lenses dry)
@@ -312,7 +317,7 @@ def spot(x, shelf_i, y=YM, power=1.6, size=40):
     zt = SHELF[shelf_i + 1] - (.022 if shelf_i < 3 else 0) - .002
     P2 = [cyl('puck', (x, y, zt - .002), .011, .004, M_SATIN, verts=32), cyl('puck_lens', (x, y, zt - .0042), .007, .0006, M_LED, verts=24)]
     adopt(CAB, P2)
-    L = bpy.data.lights.new('pin', 'SPOT'); L.energy = power; L.spot_size = math.radians(size); L.spot_blend = .6
+    L = bpy.data.lights.new('pin', 'SPOT'); L.energy = power * float(os.environ.get('SPOT_GAIN', '1')); L.spot_size = math.radians(size); L.spot_blend = .6
     L.shadow_soft_size = .006; L.color = (1.0, 0.84, 0.66)
     o = bpy.data.objects.new('pin', L); sc.collection.objects.link(o); o.parent = CAB; o.location = (x, y, zt - .006)
     o.visible_camera = False
@@ -327,7 +332,8 @@ k8_b, k8_s = base_of('k8mm'); k8_k = 0.2 / k8_s.z
 inst(CAMS_IN['k8mm'][0], k8_b, (-.43, YM, SHELF[1]), rot=(0, 0, 160), scale=k8_k, parent=CAB); plate(-.43, SHELF[1]); spot(-.43, 1)
 mirrorless((-.17, YM - .01, SHELF[1]), -12); plate(-.17, SHELF[1]); spot(-.17, 1)
 lbk = .078 / LB_d
-inst(LB, LB_rear, (.1, YM, SHELF[1]), rot=(0, 90, 30), scale=lbk, parent=CAB); plate(.1, SHELF[1]); spot(.1, 1)
+inst(LB, LB_rear, (.1, YM, SHELF[1] + .013), rot=(0, 90, 30), scale=lbk, parent=CAB)   # stands on a rear cap, as collectors store them
+c_ = cyl('rear_cap', (.1, YM, SHELF[1] + .0065), .031, .013, M_LBLK, verts=48); c_.parent = CAB; plate(.1, SHELF[1]); spot(.1, 1)
 proc_lens(CINE, (.34, YM, SHELF[1]), rot=(0, 0, 25), parent=CAB); plate(.34, SHELF[1]); spot(.34, 1)
 # shelf 2: two lens A (a 50 and a longer 85), a front cap left out, the drone
 lak = .068 / LA_d
@@ -342,3 +348,12 @@ for (x, spec, yaw) in ((-.44, VINT_35, 20), (-.24, VINT_50, -10), (-.03, ZEBRA, 
 for x in (-.34, .28):   # rear caps beside them
     c_ = cyl('rear_cap', (x, YM - .075, SHELF[3] + .006), .024, .012, M_LBLK, verts=48); c_.parent = CAB
 print('LENS CABINET built: 10 lenses, 4 cameras, 1 drone')
+if os.environ.get('LBDEBUG'):   # debug: where does lens B really sit?
+    dg = bpy.context.evaluated_depsgraph_get()
+    for inst_ in dg.object_instances:
+        if inst_.is_instance and inst_.instance_object.name in [o.name for o in LB.objects] and inst_.object.type == 'MESH':
+            M = inst_.matrix_world; ob = inst_.object
+            zs = [(M @ v.co).z for v in ob.data.vertices]
+            print('LBDEBUG', ob.name, 'z %.4f..%.4f' % (min(zs), max(zs)))
+    print('LBDEBUG shelf top world z', (CAB.matrix_world @ Vector((0, 0, SHELF[1]))).z)
+    sys.exit(0)
