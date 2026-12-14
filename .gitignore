@@ -1,0 +1,7 @@
+__pycache__/
+*.blend1
+checkpoints/
+renders/*_preview*.png
+renders/*_crop.png
+renders/garage_preview.png
+renders/*.log
