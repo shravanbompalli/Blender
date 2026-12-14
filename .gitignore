@@ -5,3 +5,4 @@ renders/*_preview*.png
 renders/*_crop.png
 renders/garage_preview.png
 renders/*.log
+*.blend

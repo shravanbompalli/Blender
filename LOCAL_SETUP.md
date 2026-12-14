@@ -5,7 +5,16 @@
 - Keep the folder layout as it is: `garage.blend`, the `.py` scripts and the `assets/` folder side by side.
   All textures and models load from `./assets` with relative paths.
 
-## Just look at it
+## First time: build garage.blend
+`garage.blend` is not stored in the repo (it is about 230 MB, over GitHub's file limit).
+Build it once from the scripts, in the repo folder:
+
+```bash
+blender -b -P garage.py -- blend
+```
+This takes a few minutes and writes `garage.blend` next to the scripts, in your own Blender version.
+
+## Look at it
 1. Open `garage.blend` in Blender.
 2. Cameras: `cam_wide`, `cam_car`, `cam_desk`, `cam_beanbag`, `cam_forest`, `cam_cabinet`, `cam_lenses`.
    Select one in the Outliner, then View > Cameras > Set Active Object as Camera (Ctrl+Numpad 0).
