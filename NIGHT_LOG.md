@@ -161,3 +161,4 @@ _(written at the end)_
 - 08:18 wide sunset final (with cabinet and robot): PASS. No stray shutter bar, the warm sunset reads well. The robot is still cut at the left frame edge (known).
 - 08:24 forest sunset final (with cabinet, lowered poster): PASS. Palm shadows stripe the floor, lamp now clears the poster frame, cabinet visible at right edge.
 - 08:38 desk sunset final: PASS. Warm sun on the concrete wall at left, brick scale right, print glass picks up lamp reflections (realistic, kept).
+- 08:49 beanbag sunset final: PASS. Warm low light, cabinet reads in the background. Bean bags still smooth (known limit).
