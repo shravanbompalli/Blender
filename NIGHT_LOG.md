@@ -1,7 +1,24 @@
 # Night log: garage render
 
 ## Summary for the morning
-_(written at the end)_
+**Deliverables** (all 1920x1080 in `renders/`; use the `*_final_post.png` versions, they have grain and the photo finish):
+- Sunrise: wide, car, desk, beanbag, forest (shutter-to-forest), cabinet, lenses.
+- Sunset: wide, car, desk, beanbag, forest.
+- Shutter mid-move (sunrise): forest and wide at 45% open, forest at 12% open.
+- `garage.blend` is built by `garage.py blend`: 7 cameras, shutter animated over frames 1-240 (shut 1-30, rolls up 30-150). It is about 230 MB, too big for GitHub, so build it locally (see LOCAL_SETUP.md).
+- On GitHub (private): shravanbompalli/Blender, everything except `garage.blend` and `checkpoints/`.
+
+**Added this morning:** a walnut and glass lens/camera cabinet beside the shutter (10 lenses, 4 cameras, a drone, pin-spot lighting, brass labels) using your uploaded models, and the Fixer robot repainted in the car's red, working on the engine lid.
+
+**Honest limits:**
+- The car is a modern 992 Turbo S, not a classic air-cooled 911. Swap in a classic model when you find one; the script places it automatically.
+- Bean bags are still too smooth up close.
+- Light haze is off: at 64 samples it left blotchy noise on the paint.
+- The macro lens shot was dropped; my procedural vintage lenses read as cans up close. The lens close-up uses your models instead, with both cabinet doors open for that one shot (in the other stills the left door is shut).
+- The robot is cut by the left edge of the wide shot.
+- Scripts were built on Blender 5.3; on 5.2.3 small fixes may be needed.
+
+**Switches:** `LIGHTING=sunrise|sunset`, `SHUT=0..1`, `CAMS=wide,car,...`, `SAMPLES=n`. Example: `LIGHTING=sunset SHUT=0.45 CAMS=forest blender -b -P garage.py -- final`.
 
 ## Brief (short)
 - Photoreal 16:9 stills that don't look AI-made, and a room that holds up from several angles for video later.

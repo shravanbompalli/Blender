@@ -8,7 +8,7 @@ The whole scene is built by `garage.py`. Change a number there, re-run it, and y
   - the Python package `bpy` (what I use here), or
   - the Blender app: `blender -b -P garage.py -- preview`
 - Commands:
-  - `python garage.py preview` makes five quick 768x432 (16:9) shots in `renders/`: `wide`, `car`, `desk`, `beanbag`, `forest` (about 9 min on 4 CPU cores; most of it is building the forest).
+  - `python garage.py preview` makes quick 768x432 (16:9) shots in `renders/`: `wide`, `car`, `desk`, `beanbag`, `forest` (about 9 min on 4 CPU cores; most of it is building the forest).
   - `python garage.py final` makes the same shots at 1920x1080, 64 samples with denoising (about 15-20 min per shot on CPU; seconds on a good GPU). `SAMPLES=128` for cleaner shots.
   - `python garage.py blend` saves `garage.blend` with the shutter animated: closed (frames 1-30), rolling up, fully open at frame 150. Use it to script the video.
   - `python garage.py rays` is a debug check: it casts rays from the floor toward the sun and lists what blocks them.
@@ -17,8 +17,11 @@ The whole scene is built by `garage.py`. Change a number there, re-run it, and y
 - Switches (environment variables), e.g. `LIGHTING=sunset SHUT=0.45 CAMS=forest,wide python garage.py final`:
   - `LIGHTING` = `sunrise` (default) or `sunset`.
   - `SHUT` = how open the shutter is: 1 fully open (default), 0.45 half, 0 closed.
-  - `CAMS` = which cameras to render (comma list). Default: all five.
-  - `HAZE` = 1 (default) adds faint dust in the air so the sun shows as shafts; 0 turns it off (faster).
+  - `CAMS` = which cameras to render (comma list, rendered in that order). Default: all seven (`wide`, `car`, `desk`, `beanbag`, `forest`, `cabinet`, `lenses`).
+  - `HAZE` = 1 adds faint dust in the air so the sun shows as shafts. Off by default: at 64 samples it leaves blotchy noise on the paint.
+  - `LEFT_DOOR` = angle of the cabinet's left glass door (0 shut; `-165` folded back, used for the lens close-up). `SPOT_GAIN` = multiplier for the cabinet pin spots (3 for the lens close-up). `render_lenses.sh` sets both.
+  - `LENS_CAM` = lens close-up camera `x,y,z,tx,ty,tz,mm` (x relative to the left wall); `LENS_F` = its f-stop.
+  - `BORDER=xmin,xmax,ymin,ymax` renders only part of the frame (saved as `_crop.png`), for quick full-size checks.
 - Output names: `renders/garage_<camera>_<lighting>[_shutNN]_<mode>.png`, plus `_post.png` after the photo finish.
 
 ## Main settings (top of garage.py)
@@ -50,6 +53,17 @@ The whole scene is built by `garage.py`. Change a number there, re-run it, and y
   - Credit line required: *This work is based on "Basic PC Monitors" (https://sketchfab.com/3d-models/basic-pc-monitors-58a2dba70e4f4752962ee98a9d6827be) by Sousinho, licensed under CC-BY-4.0.*
   - The script finds each screen panel and puts our own images on it: `screen_wide.png`, `screen_left.png` and `screen_right.png` in `assets/`.
 - **Gaming PC upload:** not used. It's a low-detail model with missing textures and no licence file. The glass-sided tower (vertical graphics card plus liquid CPU cooler) is built in code.
+
+## Lens and camera cabinet (`lenscab.py`)
+- Walnut and glass display cabinet, 1.2 x 0.38 x 2.0 m, against the left wall beside the shutter. Felt-lined shelves, brass edges, LED strips, a pin spot over each piece, brass label plates, a hygrometer, two drawers.
+- Contents: 10 lenses, 4 cameras, 1 drone.
+  - Your uploads: Camera_Lens.usdz (two zooms), camera-lens.zip (`lence.blend`, the upright zoom; its photo of a lens front is replaced by real glass), Speed_Graphic_Camera.usdz, Old_8mm_Camera.usdz (Keystone), anafi-parrot.zip (drone).
+  - Built in code: 5 vintage primes, a cine prime, a telephoto on cradles, a mirrorless camera with kit lens, a cinema camera, lens caps.
+- Licences for the uploaded models: check each model's source page and credit the authors if required.
+
+## Robot (`robot.py`)
+- Your upload `fixer-robot.zip` (Fixer.fbx). Its red parts are repainted in the car's red clearcoat; the rest keeps its own textures. It stands behind the car with its tool arm over the engine lid.
+- Licence: check the model's source page.
 
 ## Materials and credits
 - All photo-scanned textures, the garden sky, and the scanned props come from **Poly Haven** (CC0, no credit required):
